@@ -1,0 +1,80 @@
+Mini Project: Blog API (Users + Posts)
+
+BACKEND:
+========
+CREATE A FOLDER blog-app
+mkdir backend
+cd backend
+npm init -y
+IN package.json ADD THE FOLLOWING
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js"
+  },
+-----------------------------------------------------------------  
+INSTALL DEPENDENCIES:
+--------------------
+npm install bcryptjs cors dotenv express jsonwebtoken pg
+npm install -D nodemon
+-----------------------------------------------------------------
+
+FRONTEND:
+========
+*******************************
+npm create vite@latest blog-app
+*******************************
+https://tailwindcss.com/docs/installation/using-vite
+npm install tailwindcss @tailwindcss/vite
+
+npm install axios
+npm install react-router-dom
+npm install react-toastify
+
+TABLES:
+=======
+CREATE TABLE users_blog_app (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE,
+  password TEXT
+);
+
+CREATE TABLE posts_blog_app (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users_blog_app(id) ON DELETE CASCADE,
+  title VARCHAR(255),
+  content TEXT
+);
+
+
+blog-app/
+│
+├── backend/
+│   ├── db.js
+│   ├── server.js
+│   ├── routes/
+│   │   ├── users.js
+│   │   └── posts.js
+│   ├── controllers/
+│   │   ├── userController.js
+│   │   └── postController.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── package.json
+│   └── .env
+│
+└── frontend/
+    ├── src/
+    │   ├── App.jsx
+    │   ├── index.js
+    │   ├── pages/
+    │   │   ├── Login.jsx
+    │   │   ├── Register.jsx
+    │   │   ├── Dashboard.jsx
+    │   │   ├── AddPost.jsx
+    │   │   └── EditPost.jsx
+    │   └── components/
+    │       └── PostCard.jsx
+    ├── package.json
+    └── vite.config.js

@@ -1,0 +1,74 @@
+CREATE A FOLDER blog-app
+mkdir backend
+cd backend
+npm init -y
+IN package.json ADD THE FOLLOWING
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js"
+  },
+-----------------------------------------------------------------  
+INSTALL DEPENDENCIES:
+--------------------
+npm install bcryptjs cors dotenv express jsonwebtoken pg
+npm install -D nodemon
+-----------------------------------------------------------------
+
+E:\MURALI\REACT-JS-TRAINING\MINI-PROJECTS\blog-app>mkdir backend
+
+E:\MURALI\REACT-JS-TRAINING\MINI-PROJECTS\blog-app>cd backend
+
+E:\MURALI\REACT-JS-TRAINING\MINI-PROJECTS\blog-app\backend>npm init -y
+Wrote to E:\MURALI\REACT-JS-TRAINING\MINI-PROJECTS\blog-app\backend\package.json:
+
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
+
+E:\MURALI\REACT-JS-TRAINING\MINI-PROJECTS\blog-app\backend>
+
+npm install bcryptjs cors dotenv express jsonwebtoken pg
+npm install -D nodemon
+
+TABLES:
+=======
+CREATE TABLE users_blog_app (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE,
+  password TEXT
+);
+
+CREATE TABLE posts_blog_app (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users_blog_app(id) ON DELETE CASCADE,
+  title VARCHAR(255),
+  content TEXT
+);
+
+REGISTER:
+GV NARESSH
+gvnaressh@gmail.com
+123456
+
+LOGIN:
+
+gvnaressh@gmail.com
+123456
+
+
+select * from posts_blog_app;
+select * from users_blog_app;
+
+drop table users_blog_app;
+drop table posts_blog_app;
